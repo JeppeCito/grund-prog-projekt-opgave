@@ -1,4 +1,4 @@
-public class Person : IComparable<Person>
+public class Person : IComparable<Person>, IEquatable<Person>
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
@@ -28,6 +28,13 @@ public class Person : IComparable<Person>
         if (other == null) return 1;
 
         return LastName.CompareTo(other.LastName);
+    }
+
+    public bool Equals(Person? other)
+    {
+        if (other is null) return false;
+
+        return FirstName == other.FirstName && LastName == other.LastName && BirthDate == other.BirthDate && Sex == other.Sex;
     }
 }
 
