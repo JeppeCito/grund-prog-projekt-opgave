@@ -19,3 +19,39 @@ foreach (var employee in employees)
     Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.GetAge(employee.BirthDate)}");
 }
 ;
+
+Console.WriteLine("Opret ny medarbejder");
+Console.Write("Indtast fornavn: ");
+string? firstName = Console.ReadLine();
+
+Console.Write("Indtast efternavn: ");
+string? lastName = Console.ReadLine();
+
+Console.Write("Indtast fødselsdato: ");
+DateOnly birthDate;
+while (!DateOnly.TryParse(Console.ReadLine(), out birthDate))
+{
+    Console.WriteLine("Invalid date, try again!");
+}
+
+Console.Write("Indtast køn (M/F): ");
+Gender sex;
+while (!Enum.TryParse<Gender>(Console.ReadLine(), true, out sex))
+{
+    Console.WriteLine("Invalid sex, try again!");
+}
+
+var newEmployee = new Person(firstName, lastName, birthDate, sex);
+
+if (employees.Contains(newEmployee))
+{
+    Console.WriteLine("This employee already exists");
+}
+else
+{
+    employees.Add(newEmployee);
+    foreach (var employee in employees)
+    {
+        Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.GetAge(employee.BirthDate)}");
+    }
+}
