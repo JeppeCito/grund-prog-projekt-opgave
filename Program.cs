@@ -12,6 +12,8 @@
   new Person("Amanda", "Madsen", new DateOnly(1993, 8, 5), Gender.F),
 };
 
+employees.Sort();
+
 foreach (var employee in employees)
 {
     Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.GetAge(employee.BirthDate)}");
