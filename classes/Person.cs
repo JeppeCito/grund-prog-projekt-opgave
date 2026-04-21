@@ -1,4 +1,4 @@
-public class Person : IComparable<Person>, IEquatable<Person>
+public record Person : IComparable<Person>, IEquatable<Person>
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
@@ -13,12 +13,12 @@ public class Person : IComparable<Person>, IEquatable<Person>
         Sex = sex;
     }
 
-    public int GetAge(DateOnly brithDate)
+    public int GetAge()
     {
         DateOnly today = DateOnly.FromDateTime(DateTime.Now);
-        int age = today.Year - brithDate.Year;
+        int age = today.Year - BirthDate.Year;
 
-        if (today < brithDate.AddYears(age)) age--;
+        if (today < BirthDate.AddYears(age)) age--;
 
         return age;
     }
@@ -28,13 +28,6 @@ public class Person : IComparable<Person>, IEquatable<Person>
         if (other == null) return 1;
 
         return LastName.CompareTo(other.LastName);
-    }
-
-    public bool Equals(Person? other)
-    {
-        if (other is null) return false;
-
-        return FirstName == other.FirstName && LastName == other.LastName && BirthDate == other.BirthDate && Sex == other.Sex;
     }
 }
 
