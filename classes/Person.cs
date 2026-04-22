@@ -43,7 +43,11 @@ public class Person : IComparable<Person>, IEquatable<Person>
     public bool Equals(Person? other)
     {
         if (other == null) return false;
-        return FirstName == other.FirstName && LastName == other.LastName && BirthDate == other.BirthDate && Sex == other.Sex;
+        return FirstName == other.FirstName
+        && LastName == other.LastName
+        && BirthDate == other.BirthDate
+        && Sex == other.Sex
+        && Department == other.Department;
     }
 
     public override string ToString()
