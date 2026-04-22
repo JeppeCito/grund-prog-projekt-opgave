@@ -5,7 +5,9 @@ public class Person : IComparable<Person>, IEquatable<Person>
     public DateOnly BirthDate { get; set; }
     public Gender Sex { get; set; }
 
-    public Age Age => new Age(BirthDate);
+    public Age Age { get; set; }
+
+    public YearsUntilPension YearsUntilPension { get; set; }
 
     public Department Department { get; set; }
 
