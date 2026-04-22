@@ -5,7 +5,7 @@ employees.Sort();
 Console.WriteLine("Every employee");
 foreach (var employee in employees)
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
+    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age.Value}");
 }
 
 var females = PersonHelpers.GetEmployeesByGender(employees, Gender.F);
@@ -15,21 +15,21 @@ var closeToPension = PersonHelpers.GetEmployeesCloseToPension(employees);
 Console.WriteLine($"All females");
 foreach (var employee in females)
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {PersonHelpers.CalcAge(employee.BirthDate)}");
+    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age.Value}");
 }
 Console.WriteLine();
 
 Console.WriteLine($"All males");
 foreach (var employee in males)
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {PersonHelpers.CalcAge(employee.BirthDate)}");
+    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age.Value}");
 }
 Console.WriteLine();
 
 Console.WriteLine($"Close to pension");
 foreach (var employee in closeToPension)
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {PersonHelpers.CalcAge(employee.BirthDate)}");
+    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age.Value}");
 }
 Console.WriteLine();
 
@@ -65,6 +65,6 @@ else
     employees.Add(newEmployee);
     foreach (var employee in employees)
     {
-        Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
+        Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age.Value}");
     }
 }

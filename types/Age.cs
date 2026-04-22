@@ -1,14 +1,9 @@
 public struct Age
 {
-    public int Value { get; }
+    public int Value { get; set; }
 
-    public Age(DateOnly birthDate)
+    public Age(int age)
     {
-        DateOnly today = DateOnly.FromDateTime(DateTime.Now);
-        int age = today.Year - birthDate.Year;
-
-        if (today < birthDate.AddYears(age)) age--;
-
         Value = age;
     }
 }

@@ -2,10 +2,23 @@ public class Person : IComparable<Person>, IEquatable<Person>
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
-    public DateOnly BirthDate { get; set; }
+    public DateOnly BirthDate
+    {
+        get;
+        set
+        {
+            int years = PersonHelpers.CalcAge(value);
+            Age = new Age(years);
+
+            int yearsUntilPension = Age.Value - PensionAge;
+            YearsUntilPension = new YearsUntilPension(yearsUntilPension);
+        }
+    }
     public Gender Sex { get; set; }
 
-    public Age Age => new Age(BirthDate);
+    public Age Age { get; set; }
+
+    public YearsUntilPension YearsUntilPension { get; set; }
 
     // public Department Department { get; set; }
 

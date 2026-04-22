@@ -10,7 +10,7 @@ public class PersonHelpers
     public static List<PersonRecord> GetEmployeesCloseToPension(List<Person> employees)
     {
         return employees
-            .Where(e => (PensionAge - e.Age.Value) < 6)
+            .Where(e => e.YearsUntilPension.Years < 6)
             .Select(e => new PersonRecord(e.FirstName, e.LastName, e.BirthDate, e.Sex, e.Age)).ToList();
     }
 
