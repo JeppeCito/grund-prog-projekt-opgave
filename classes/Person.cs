@@ -1,9 +1,13 @@
-public record Person : IComparable<Person>, IEquatable<Person>
+public class Person : IComparable<Person>, IEquatable<Person>
 {
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public DateOnly BirthDate { get; set; }
     public Gender Sex { get; set; }
+
+    public Age Age => new Age(BirthDate);
+
+    // public Department Department { get; set; }
 
     public Person(string firstName, string lastName, DateOnly birthDate, Gender sex)
     {
@@ -13,15 +17,15 @@ public record Person : IComparable<Person>, IEquatable<Person>
         Sex = sex;
     }
 
-    public int GetAge()
-    {
-        DateOnly today = DateOnly.FromDateTime(DateTime.Now);
-        int age = today.Year - BirthDate.Year;
+    // public int GetAge()
+    // {
+    //     DateOnly today = DateOnly.FromDateTime(DateTime.Now);
+    //     int age = today.Year - BirthDate.Year;
 
-        if (today < BirthDate.AddYears(age)) age--;
+    //     if (today < BirthDate.AddYears(age)) age--;
 
-        return age;
-    }
+    //     return age;
+    // }
 
     public int CompareTo(Person? other)
     {
@@ -29,10 +33,10 @@ public record Person : IComparable<Person>, IEquatable<Person>
 
         return LastName.CompareTo(other.LastName);
     }
-}
 
-public enum Gender
-{
-    M,
-    F
+    public bool Equals(Person? other)
+    {
+        if (other == null) return false;
+        return FirstName == other.FirstName && LastName == other.LastName && BirthDate == other.BirthDate && Sex == other.Sex;
+    }
 }

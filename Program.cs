@@ -5,7 +5,7 @@ employees.Sort();
 Console.WriteLine("Every employee");
 foreach (var employee in employees)
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.GetAge()}");
+    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
 }
 
 var females = PersonHelpers.GetEmployeesByGender(employees, Gender.F);
@@ -65,6 +65,6 @@ else
     employees.Add(newEmployee);
     foreach (var employee in employees)
     {
-        Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.GetAge()}");
+        Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
     }
 }
