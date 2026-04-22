@@ -10,7 +10,7 @@ public class Person : IComparable<Person>, IEquatable<Person>
             int years = PersonHelpers.CalcAge(value);
             Age = new Age(years);
 
-            int yearsUntilPension = Age.Value - PensionAge;
+            int yearsUntilPension = PensionAge - Age.Value;
             YearsUntilPension = new YearsUntilPension(yearsUntilPension);
         }
     }
