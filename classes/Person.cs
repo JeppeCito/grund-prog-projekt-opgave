@@ -33,16 +33,6 @@ public class Person : IComparable<Person>, IEquatable<Person>
         Department = department;
     }
 
-    // public int GetAge()
-    // {
-    //     DateOnly today = DateOnly.FromDateTime(DateTime.Now);
-    //     int age = today.Year - BirthDate.Year;
-
-    //     if (today < BirthDate.AddYears(age)) age--;
-
-    //     return age;
-    // }
-
     public int CompareTo(Person? other)
     {
         if (other == null) return 1;
