@@ -1,4 +1,6 @@
-﻿List<Person> employees = PersonHelpers.GenerateList();
+﻿var salaryRepo = new Salaries();
+
+List<Person> employees = PersonHelpers.GenerateList();
 
 employees.Sort();
 
@@ -119,10 +121,8 @@ void NewEmployeeFlow()
     else
     {
         employees.Add(newEmployee);
-        foreach (var employee in employees)
-        {
-            Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
-        }
+        employees.Sort();
+        ShowAllEmployees();
     }
 }
 
@@ -130,7 +130,9 @@ void ShowAllEmployees()
 {
     Console.Clear();
     Console.WriteLine("Alle medarbejdere");
-    foreach (var employee in employees)
+
+    var allEmployees = PersonHelpers.GetAllEmployees(employees);
+    foreach (var employee in allEmployees)
     {
         Console.WriteLine(employee);
     }
@@ -167,6 +169,7 @@ void ShowCloseToPension()
     var closeToPension = PersonHelpers.GetEmployeesCloseToPension(employees);
     foreach (var employee in closeToPension)
     {
-        Console.WriteLine(employee);
+        double bonus = salaryRepo.GetBonus(employee.Department, employee.Sex);
+        Console.WriteLine($"{employee.FirstName,-15} {employee.LastName,-15} {employee.Age.Value,-5} {employee.Department.ToPrettyString(),-25} Bonus: {bonus}");
     }
 }
