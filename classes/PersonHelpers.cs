@@ -14,6 +14,11 @@ public class PersonHelpers
             .Select(e => new PersonRecord(e.FirstName, e.LastName, e.BirthDate, e.Sex, e.Age, e.Department)).ToList();
     }
 
+    public static List<PersonRecord> GetAllEmployees(List<Person> employees)
+    {
+        return employees.Select(e => new PersonRecord(e.FirstName, e.LastName, e.BirthDate, e.Sex, e.Age, e.Department)).ToList();
+    }
+
     public static List<Person> GenerateList()
     {
         return new List<Person>
