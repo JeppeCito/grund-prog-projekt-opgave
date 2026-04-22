@@ -1,4 +1,4 @@
-public record PersonRecord(string FirstName, string LastName, DateOnly BirthDate, Gender Sex, Age Age) : IComparable<PersonRecord>
+public record PersonRecord(string FirstName, string LastName, DateOnly BirthDate, Gender Sex, Age Age, Department Department) : IComparable<PersonRecord>
 {
     public int CompareTo(PersonRecord? other)
     {
