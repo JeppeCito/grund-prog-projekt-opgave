@@ -9,6 +9,6 @@ public record PersonRecord(string FirstName, string LastName, DateOnly BirthDate
 
     public override string ToString()
     {
-        return $"{FirstName} {LastName} - {Age}";
+        return $"{FirstName,-15} {LastName,-15} {Age.Value,-5} {Department.ToPrettyString()}";
     }
 }

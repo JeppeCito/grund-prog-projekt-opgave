@@ -40,4 +40,9 @@ public class Person : IComparable<Person>, IEquatable<Person>
         if (other == null) return false;
         return FirstName == other.FirstName && LastName == other.LastName && BirthDate == other.BirthDate && Sex == other.Sex;
     }
+
+    public override string ToString()
+    {
+        return $"{FirstName,-15} {LastName,-15} {Age.Value,-5} {Department.ToPrettyString()}";
+    }
 }
