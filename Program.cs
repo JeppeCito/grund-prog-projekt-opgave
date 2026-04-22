@@ -2,69 +2,171 @@
 
 employees.Sort();
 
-Console.WriteLine("Every employee");
-foreach (var employee in employees)
+Console.Clear();
+bool isRunning = true;
+while (isRunning)
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
+    Console.WriteLine("\nVælg: ");
+    Console.WriteLine("1) Registrer ny medarbejdere");
+    Console.WriteLine("2) Vis alle medarbejdere");
+    Console.WriteLine("3) Vis kvindelige medarbejdere");
+    Console.WriteLine("4) Vis mandlige medarbejdere");
+    Console.WriteLine("5) Vis medarbejdere som skal på pension indenfor 5 år");
+    Console.WriteLine("6) Afslut");
+
+    char input = Console.ReadKey(true).KeyChar;
+
+    switch (input)
+    {
+        case '1':
+            NewEmployeeFlow();
+            break;
+
+        case '2':
+            ShowAllEmployees();
+            break;
+
+        case '3':
+            ShowFemaleEmployees();
+            break;
+
+        case '4':
+            ShowMaleEmployees();
+            break;
+
+        case '5':
+            ShowCloseToPension();
+            break;
+
+        case '6':
+            isRunning = false;
+            break;
+        default:
+            break;
+    }
 }
 
-var females = PersonHelpers.GetEmployeesByGender(employees, Gender.F);
-var males = PersonHelpers.GetEmployeesByGender(employees, Gender.M);
-var closeToPension = PersonHelpers.GetEmployeesCloseToPension(employees);
-
-Console.WriteLine($"All females");
-foreach (var employee in females)
+void NewEmployeeFlow()
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {PersonHelpers.CalcAge(employee.BirthDate)}");
+    Console.Clear();
+    Console.WriteLine("Ny medarbejder");
+    Console.Write("Angiv fornavn: ");
+    string firstName = Console.ReadLine() ?? "";
+
+    Console.Write("Angiv efternavn: ");
+    string lastName = Console.ReadLine() ?? "";
+
+    Console.Write("Angiv Fødselsdato: ");
+    DateOnly birthDate;
+    while (!DateOnly.TryParse(Console.ReadLine(), out birthDate))
+    {
+        Console.WriteLine("Invalid date, try again!");
+    }
+
+    Console.WriteLine("Vælg køn:");
+    Gender gender;
+
+    Console.WriteLine($"1) {Gender.M}");
+    Console.WriteLine($"2) {Gender.F}");
+
+    char genderInput = Console.ReadKey(true).KeyChar;
+
+    switch (genderInput)
+    {
+        case '1':
+            gender = Gender.M;
+            break;
+        case '2':
+            gender = Gender.F;
+            break;
+        default:
+            Console.WriteLine("Done goofed");
+            gender = Gender.M;
+            break;
+    }
+
+    Console.WriteLine("Vælg afdeling:");
+    Department department;
+
+    Console.WriteLine($"1) {Department.Administation.ToPrettyString()}");
+    Console.WriteLine($"2) {Department.SoftwareDevelopment.ToPrettyString()}");
+    Console.WriteLine($"3) {Department.ServiceAndSupport.ToPrettyString()}");
+
+    char departmentInput = Console.ReadKey(true).KeyChar;
+
+    switch (departmentInput)
+    {
+        case '1':
+            department = Department.Administation;
+            break;
+        case '2':
+            department = Department.SoftwareDevelopment;
+            break;
+        case '3':
+            department = Department.ServiceAndSupport;
+            break;
+        default:
+            Console.WriteLine("Done goofed");
+            department = Department.SoftwareDevelopment;
+            break;
+    }
+
+    var newEmployee = new Person(firstName, lastName, birthDate, gender, department);
+    if (employees.Contains(newEmployee))
+    {
+        Console.WriteLine("This employee already exists");
+    }
+    else
+    {
+        employees.Add(newEmployee);
+        foreach (var employee in employees)
+        {
+            Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
+        }
+    }
 }
-Console.WriteLine();
 
-Console.WriteLine($"All males");
-foreach (var employee in males)
+void ShowAllEmployees()
 {
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {PersonHelpers.CalcAge(employee.BirthDate)}");
-}
-Console.WriteLine();
-
-Console.WriteLine($"Close to pension");
-foreach (var employee in closeToPension)
-{
-    Console.WriteLine($"{employee.FirstName} {employee.LastName} - {PersonHelpers.CalcAge(employee.BirthDate)}");
-}
-Console.WriteLine();
-
-Console.WriteLine("Opret ny medarbejder");
-Console.Write("Indtast fornavn: ");
-string? firstName = Console.ReadLine();
-
-Console.Write("Indtast efternavn: ");
-string? lastName = Console.ReadLine();
-
-Console.Write("Indtast fødselsdato: ");
-DateOnly birthDate;
-while (!DateOnly.TryParse(Console.ReadLine(), out birthDate))
-{
-    Console.WriteLine("Invalid date, try again!");
-}
-
-Console.Write("Indtast køn (M/F): ");
-Gender sex;
-while (!Enum.TryParse<Gender>(Console.ReadLine(), true, out sex))
-{
-    Console.WriteLine("Invalid sex, try again!");
-}
-
-var newEmployee = new Person(firstName!, lastName!, birthDate, sex);
-
-if (employees.Contains(newEmployee))
-{
-    Console.WriteLine("This employee already exists");
-}
-else
-{
-    employees.Add(newEmployee);
+    Console.Clear();
+    Console.WriteLine("Alle medarbejdere");
     foreach (var employee in employees)
     {
-        Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age}");
+        Console.WriteLine(employee);
+    }
+}
+
+void ShowFemaleEmployees()
+{
+    Console.Clear();
+    Console.WriteLine("Alle kvindelige medarbejdere");
+
+    var females = PersonHelpers.GetEmployeesByGender(employees, Gender.F);
+    foreach (var employee in females)
+    {
+        Console.WriteLine(employee);
+    }
+}
+
+void ShowMaleEmployees()
+{
+    Console.Clear();
+    Console.WriteLine("Alle mandlige medarbejdere");
+
+    var males = PersonHelpers.GetEmployeesByGender(employees, Gender.M);
+    foreach (var employee in males)
+    {
+        Console.WriteLine(employee);
+    }
+}
+
+void ShowCloseToPension()
+{
+    Console.Clear();
+    Console.WriteLine("Tæt på pension");
+    var closeToPension = PersonHelpers.GetEmployeesCloseToPension(employees);
+    foreach (var employee in closeToPension)
+    {
+        Console.WriteLine(employee);
     }
 }
