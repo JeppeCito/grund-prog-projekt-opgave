@@ -1,12 +1,14 @@
 public class Person : IComparable<Person>, IEquatable<Person>
 {
+    private DateOnly _birthDate;
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public DateOnly BirthDate
     {
-        get;
+        get => _birthDate;
         set
         {
+            _birthDate = value;
             int years = PersonHelpers.CalcAge(value);
             Age = new Age(years);
 
