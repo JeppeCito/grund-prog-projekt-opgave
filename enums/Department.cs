@@ -1,7 +1,7 @@
 public enum Department
 {
     SoftwareDevelopment,
-    Administation,
+    Administration,
     ServiceAndSupport
 }
 
@@ -11,7 +11,7 @@ public static class DepartmentExtension
     {
         return department switch
         {
-            Department.Administation => "Administration",
+            Department.Administration => "Administration",
             Department.SoftwareDevelopment => "Software Developement",
             Department.ServiceAndSupport => "Service and Support",
             _ => "NO DEPARTMENT?"

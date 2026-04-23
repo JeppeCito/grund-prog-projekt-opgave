@@ -1,5 +1,6 @@
 public class Person : IComparable<Person>, IEquatable<Person>
 {
+    public static int PensionAge { get; set; }
     private DateOnly _birthDate;
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;

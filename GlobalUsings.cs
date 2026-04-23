@@ -1,1 +1,1 @@
-global using static AppConstants;
+// global using static AppConstants;
