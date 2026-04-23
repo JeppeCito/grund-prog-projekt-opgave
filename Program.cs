@@ -7,6 +7,8 @@ foreach (var employee in employees)
 {
     Console.WriteLine($"{employee.FirstName} {employee.LastName} - {employee.Age.Value}");
 }
+Console.WriteLine();
+
 
 var females = PersonHelpers.GetEmployeesByGender(employees, Gender.F);
 var males = PersonHelpers.GetEmployeesByGender(employees, Gender.M);
